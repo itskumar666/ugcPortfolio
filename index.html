@@ -130,11 +130,69 @@ h1 .hl{color:var(--sun)}
 .sub .d{display:none}
 @media (min-width:900px){.sub .m{display:none}.sub .d{display:inline}}
 
+.brands{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:36px;opacity:0;animation:fade .8s 1.3s forwards}
+.bl{font:700 13px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-right:6px}
+.bc{font:700 15px "DM Sans",sans-serif;padding:7px 15px;border-radius:999px;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);transition:transform .15s,background .15s,color .15s}
+.bc:hover{background:var(--sun);color:#12101F;transform:translateY(-3px) rotate(-2deg)}
+.pricing{max-width:1180px;margin:0 auto;padding:120px 24px 0}
+.pricing h2{font-size:clamp(38px,6vw,76px);line-height:.95;margin:0 0 12px}
+.psub{color:var(--soft);margin:0 0 64px;max-width:46ch}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px;align-items:stretch}
+.pc{position:relative;display:flex;flex-direction:column;background:linear-gradient(var(--cb),var(--cb)) top/100% 14px no-repeat,var(--card);border:4px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--shadow,var(--ink));padding:38px 28px 28px;opacity:0;transform:translateY(60px);transition:opacity .6s,transform .8s cubic-bezier(.2,.9,.2,1),box-shadow .2s;transition-delay:calc(var(--d,0)*120ms)}
+.pc.in{opacity:1;transform:none}
+.pc.in:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--shadow,var(--ink));transition-delay:0s}
+.c0{--cb:var(--sun)}.c1{--cb:var(--coral)}.c2{--cb:var(--mint)}
+.pc h3{font-size:28px;margin:6px 0 8px}
+.price{font-size:clamp(46px,6vw,64px);line-height:1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price small{font:500 16px "DM Sans",sans-serif;letter-spacing:0;color:var(--soft)}
+.pb{color:var(--soft);margin:14px 0 18px}
+.pc ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
+.pc li{padding-left:28px;position:relative}
+.pc li::before{content:"✓";position:absolute;left:0;font-weight:800;color:var(--violet)}
+.pbtn{margin-top:auto;text-align:center}
+.badge{position:absolute;top:-18px;right:18px;background:var(--sun);color:#12101F;font:700 13px "DM Sans",sans-serif;padding:6px 14px;border-radius:999px;border:3px solid #12101F;transform:rotate(3deg)}
+.c1 .badge{background:var(--mint)}
+@media (prefers-reduced-motion:reduce){.pc,.brands{opacity:1;transform:none}}
+
 /* SOCIAL */
 .soc{display:flex;gap:10px;align-items:center}
 .ico{width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:50%}
 .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
 .finalrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* CLEAN HERO */
+.blob{display:none}
+.hero{background-image:radial-gradient(rgba(255,255,255,.17) 1.5px,transparent 1.7px);background-size:26px 26px}
+.herovid{display:flex;justify-content:center;opacity:0;animation:pop2 .9s .5s cubic-bezier(.2,1.2,.3,1) forwards}
+.herovid .card{width:min(300px,72vw);background:linear-gradient(160deg,var(--sun),#ffb347)}
+@keyframes pop2{from{opacity:0;transform:translateY(60px) rotate(5deg)}to{opacity:1;transform:rotate(-2deg)}}
+.brands{display:block;max-width:540px;margin-top:38px;padding:16px 18px 18px;border:1.5px solid rgba(255,255,255,.4);border-radius:18px;background:rgba(255,255,255,.07)}
+.brands .bl{display:block;margin:0 0 12px;font-size:12px;opacity:.8}
+.bcs{display:flex;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:reduce){.herovid{opacity:1;transform:none}}
+
+/* LOGO WALL */
+.heroin{grid-template-columns:1fr;min-height:0;padding:44px 0 0}
+.brands{max-width:none;margin:30px 0 0;animation-delay:.85s}
+.lead{animation-delay:1.05s}
+.cta-row{animation-delay:1.25s}
+.bcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}
+.bc{display:flex;align-items:center;justify-content:center;min-height:64px;padding:10px 14px;background:#fff;color:#12101F;border:0;border-radius:14px;font:800 18px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;text-align:center}
+.bc img{max-height:34px;max-width:100%;width:auto;display:block}
+.bc:hover{background:#fff;color:#12101F;transform:translateY(-4px) rotate(-1.5deg)}
+
+.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 0;opacity:0;animation:fade .8s 1.05s forwards}
+.pf{display:flex;flex-direction:column;gap:4px;padding:18px 20px 16px;border-radius:18px;border:3px solid #12101F;box-shadow:6px 6px 0 #12101F;text-decoration:none;color:#12101F;transition:transform .15s,box-shadow .15s}
+.pf0{background:var(--sun)}.pf1{background:var(--mint)}
+.pf:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 #12101F}
+.pf:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.pfl{font:700 12px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.pfb{font-size:clamp(28px,4.4vw,44px);line-height:1}
+.pfs{font-size:15px;opacity:.85}
+.pfg{margin-top:10px;font-weight:700;font-size:15px}
+.lead{animation-delay:1.25s}.cta-row{animation-delay:1.45s}
+@media (max-width:620px){.proof{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.proof{opacity:1}}
 
 /* CTA */
 .final{background:var(--coral);color:#fff;margin-top:100px;padding:110px 24px 90px;text-align:center;position:relative;overflow:hidden;border-top:4px solid var(--ink)}
@@ -170,25 +228,23 @@ footer{background:var(--ink);color:#c9c5dc;text-align:center;padding:26px;font-s
   <div class="heroin">
     <div>
       <h1 class="disp" id="h1" aria-label="Scroll-stopping UGC for apps."></h1>
+      <div class="brands" id="brands"></div>
+      <div class="proof" id="proof"></div>
       <p class="lead">Face-cam and screen-record videos, shot vertical for Reels and Shorts. Hook, demo, call to action.</p>
       <div class="cta-row">
-        <a class="pill" href="#work">See the work</a>
+        <a class="pill" href="#work">See the work ↓</a>
         <a class="pill ghost" id="mailHero" href="#">Get a video</a>
       </div>
+      
     </div>
-    <div class="stack" id="stack" aria-hidden="true">
-      <div class="ph p1" data-d="26"><span><svg viewBox="0 0 24 24"><path d="M5 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.8l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>Hook</span></div>
-      <div class="ph p2" data-d="-18"><span><svg viewBox="0 0 24 24"><path d="M5 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.8l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>Demo</span></div>
-      <div class="ph p3" data-d="40"><span><svg viewBox="0 0 24 24"><path d="M5 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.8l-14-8.5A1 1 0 0 0 5 3.5z"/></svg>Download</span></div>
-      <div class="stk s1">Face-cam</div><div class="stk s2">Screen-record</div><div class="stk s3">Reels + Shorts</div>
-    </div>
+    
   </div>
 </section>
 
 <div class="strip disp" aria-hidden="true"><div class="track" id="track"></div></div>
 
 <section class="work" id="work">
-  <h2 class="disp">Recent work</h2>
+  <h2 class="disp">See the work</h2>
   <p class="sub"><span class="m">Swipe, drag or use the arrows. Tap the front video to play it.</span><span class="d">Tap any video to play it.</span></p>
   <div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="UGC videos"></div>
   <div class="ctrl">
@@ -197,6 +253,12 @@ footer{background:var(--ink);color:#c9c5dc;text-align:center;padding:26px;font-s
     <button type="button" class="pill ico" id="next" aria-label="Next video">&rarr;</button>
   </div>
   <div class="prog"><i id="prog"></i></div>
+</section>
+
+<section class="pricing" id="pricing">
+  <h2 class="disp">Pricing</h2>
+  <p class="psub">Simple packages. Every video is made for Reels and Shorts.</p>
+  <div class="pgrid" id="pgrid"></div>
 </section>
 
 <section class="final">
@@ -222,6 +284,34 @@ const VIDEOS = [
   { brand: "Cluely", link: "https://youtube.com/shorts/WV394IdhUNg?feature=share" },
   { brand: "Cluely 2", link: "https://youtube.com/shorts/9sejjdrWDR8?feature=share" },
   { brand: "Postcard", link: "https://drive.google.com/file/d/1ckYOGFm9EANJHUVNO1ABNe_Wl5Q9W7bQ/view?usp=sharing" }
+];
+/* Brands shown on the front page. Edit the names freely. */
+const BRANDS = [
+  { name: "Postcard", logo: "" }, { name: "AppBlock", logo: "" }, { name: "Cluely", logo: "" },
+  { name: "UGC Net", logo: "" }, { name: "BrightStash", logo: "" }, { name: "NearBlend", logo: "" },
+  { name: "Parakeet.ai", logo: "" }
+];
+/* Pricing cards. Change price, per, perks or cta anytime. */
+const PRICING = [
+  { name: "Canvas UGC", price: "$600", per: "10 videos", badge: "Best value",
+    blurb: "A full batch of scroll-stopping UGC for your app or product.",
+    perks: ["10 face-cam + screen-record videos", "Hook, demo and call to action in each", "Edited vertical for Reels and Shorts"],
+    cta: "Order 10 videos" },
+  { name: "Elite ad", price: "$500", per: "1 video", badge: "Unstoppable to scroll",
+    blurb: "One heavy-graphics ad built to stop the thumb.",
+    perks: ["Premium motion graphics", "Punchy background music", "Made to run as a paid ad"],
+    cta: "Order an elite ad" },
+  { name: "Retainer", price: "$1,500", per: "/ month", badge: "",
+    blurb: "A steady flow of fresh creatives, every month.",
+    perks: ["New videos every month", "Priority turnaround", "One simple monthly price"],
+    cta: "Start a retainer" }
+];
+/* Proof cards shown under the brands. Edit text or links anytime. */
+const PROOF = [
+  { label: "Global hackathon winner", big: "Hedera · 2nd place", sub: "Hedera Origin global hackathon", cta: "Watch the proof",
+    link: "https://www.youtube.com/watch?v=9HB5OQm8jgA&t=1165s" },
+  { label: "Live streaming", big: "70+ hrs", sub: "Building a financial system and websites live on stream", cta: "Watch the streams",
+    link: "https://www.youtube.com/@Felinophile666/playlists" }
 ];
 /* ===== END EDIT SECTION ===== */
 
@@ -257,7 +347,7 @@ words.forEach(function(w,i){
 });
 
 /* marquee */
-var names=VIDEOS.map(function(v){return v.brand}).filter(Boolean).concat(["Your brand"]);
+var names=["UGC","Face-cam","Screen-record","Reels","Shorts","Ads"];
 var seg="";names.forEach(function(n){seg+="<span>"+n.replace(/</g,"&lt;")+"</span><span><i>✦</i></span>"});
 $("track").innerHTML=seg+seg+seg+seg;
 
@@ -385,6 +475,40 @@ stage.addEventListener("click",function(e){
 addEventListener("resize",function(){layout();warm()});
 new IntersectionObserver(function(es,o){if(es[0].isIntersecting){ready=true;layout();o.disconnect()}},{threshold:.05}).observe(stage);
 layout();caption();warm();
+
+/* brands + pricing */
+var bw=$("brands"),blb=el("span","bl");
+blb.textContent="Brands I’ve worked with";bw.appendChild(blb);
+var bcs=el("div","bcs");bw.appendChild(bcs);
+BRANDS.forEach(function(b){
+  var c=el("span","bc");
+  if(b.logo){var im=document.createElement("img");im.src=b.logo;im.alt=b.name;c.appendChild(im)}else{c.textContent=b.name}
+  bcs.appendChild(c);
+});
+var pg=$("pgrid"),io2=new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{threshold:.15});
+PRICING.forEach(function(p,i){
+  var c=el("article","pc c"+(i%3));
+  c.style.setProperty("--d",i);
+  if(p.badge){var bd=el("span","badge");bd.textContent=p.badge;c.appendChild(bd)}
+  var h=el("h3","disp");h.textContent=p.name;c.appendChild(h);
+  var pr=el("div","price disp"),n=el("span"),u=el("small");
+  n.textContent=p.price;u.textContent=p.per||"";pr.appendChild(n);pr.appendChild(u);c.appendChild(pr);
+  var pb=el("p","pb");pb.textContent=p.blurb;c.appendChild(pb);
+  var ul=el("ul");p.perks.forEach(function(x){var li=el("li");li.textContent=x;ul.appendChild(li)});c.appendChild(ul);
+  var a=el("a","pill pbtn");a.textContent=p.cta||"Get started";a.href="mailto:"+SITE.email+"?subject="+encodeURIComponent(p.name+" - UGC");c.appendChild(a);
+  pg.appendChild(c);io2.observe(c);
+});
+
+/* proof cards */
+var pf=$("proof");
+PROOF.forEach(function(x,i){
+  var a=el("a","pf pf"+i);a.href=x.link;a.target="_blank";a.rel="noopener";
+  var t1=el("span","pfl");t1.textContent=x.label;
+  var t2=el("strong","pfb disp");t2.textContent=x.big;
+  var t3=el("span","pfs");t3.textContent=x.sub;
+  var t4=el("span","pfg");t4.textContent=x.cta+" \u2197";
+  a.appendChild(t1);a.appendChild(t2);a.appendChild(t3);a.appendChild(t4);pf.appendChild(a);
+});
 
 /* scroll progress */
 function prog(){var h=document.documentElement;$("bar").style.transform="scaleX("+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+")"}
