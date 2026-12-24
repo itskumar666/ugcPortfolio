@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ashutosh Kumar — UGC Creator for Apps, Education &amp; Everyday Brands</title>
+    <meta
+      name="description"
+      content="Face-cam and screen-record UGC for tech apps, educational, sales and psychology videos, plus supplements, health, and daily-use products. Instagram Reels and YouTube Shorts."
+    />
+
+    <!-- Bold expressive 3-font pairing: Bricolage Grotesque + Instrument Serif Italic + Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="paper" class="js">
+    <!-- Top rainbow scroll progress bar -->
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <!-- Minimal floating navbar -->
+    <header class="topbar" id="topbar">
+      <a class="brand-mark" href="#top">
+        <span class="star-dot" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              d="M12 0l1.6 8.1L20.5 3.5l-4.6 6.9L24 12l-8.1 1.6 4.6 6.9-6.9-4.6L12 24l-1.6-8.1-6.9 4.6 4.6-6.9L0 12l8.1-1.6-4.6-6.9 6.9 4.6z"
+            />
+          </svg>
+        </span>
+        <span>ASHUTOSH</span>
+        <small>ugc</small>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+        <a class="nav-cta" href="#contact">Let's talk</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- 1. HEADLINE + ARTFUL CRAYON BIO (zero phone mockups) -->
+      <section class="hero" data-theme-target="paper">
+        <div class="wrap">
+          <div class="kicker rv rv-pop in">
+            <span class="live" aria-hidden="true"></span>
+            <span>UGC Creator</span>
+            <i>/</i>
+            <span>Software Engineer</span>
+            <i>/</i>
+            <span>200+ Videos</span>
+          </div>
+
+          <h1 class="headline rv-hero" id="hero-h">
+            <span class="ln"><span>I'm <span class="crayon-hero">Ashutosh,</span></span></span>
+            <span class="ln"><span>a UGC creator</span></span>
+            <span class="ln"><span><span class="serif c-coral cray-ul u-coral is-hero-ul">for apps &amp; more.</span></span></span>
+          </h1>
+
+          <p class="intro rv d1" id="intro"></p>
+          <p class="pitch rv d2" id="pitch"></p>
+
+          <div class="hero-actions rv d2">
+            <a class="btn btn-ink" href="#work">
+              <span id="hero-watch-label">Watch videos</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M6 13l6 6 6-6" />
+              </svg>
+            </a>
+            <a class="btn btn-cobalt" href="#contact">
+              <span>Send a brief</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <span class="hand hero-note">Reels &amp; Shorts ↗</span>
+          </div>
+
+          <ul class="expertise-row rv d3" id="expertise-row" aria-label="Expertise"></ul>
+        </div>
+      </section>
+
+      <!-- Slim kinetic scrolling ribbon -->
+      <div class="ticker-band" aria-hidden="true">
+        <div class="ticker-track" id="ticker-track"></div>
+      </div>
+
+      <!-- 2. BORDERED "FEATURED WORK" BRAND BOX (scroll-animated brand pills) -->
+      <section class="brands-sec" data-theme-target="paper">
+        <div class="wrap">
+          <div class="brand-box rv rv-scale" id="brand-box">
+            <div class="brand-box-head">
+              <div>
+                <span class="eyebrow c-cobalt">Featured work</span>
+                <h2>Brands in the <span class="serif c-cobalt cray-ul u-lime">mix.</span></h2>
+              </div>
+              <div class="disclaimer-wrap">
+                <span class="hand note-tag">honest note ↘</span>
+                <p class="brand-disclaimer" id="brand-disclaimer"></p>
+              </div>
+            </div>
+            <div class="brand-grid" id="brand-grid"></div>
+          </div>
+
+          <!-- Real brief numbers — animated count-up on scroll -->
+          <div class="stats-strip" id="stats-strip" aria-label="Highlights"></div>
+        </div>
+      </section>
+
+      <!-- 3. 8 VIDEOS (4-col staggered masonry on desktop / ordered swipe carousel on mobile) -->
+      <section class="work-sec" id="work" data-theme-target="ink">
+        <div class="wrap">
+          <div class="work-head">
+            <div class="rv">
+              <span class="eyebrow c-lime">The work</span>
+              <h2 class="sec-h2">
+                <span id="work-count-label">Top reels.</span> <span class="serif c-amber crayon-dark">Instant</span> play.
+              </h2>
+              <p class="work-sub">Tap any video to watch it immediately with sound.</p>
+            </div>
+            <div class="filter-bar rv d1" id="filter-bar" role="toolbar" aria-label="Filter videos"></div>
+          </div>
+
+          <div class="featured-videos" id="featured-videos" aria-label="Best featured videos"></div>
+          <div class="more-videos-head" id="more-videos-head">
+            <span class="more-label">More reels</span>
+            <span class="more-line" aria-hidden="true"></span>
+          </div>
+          <div class="video-grid" id="video-grid">
+            <div class="vcol" data-parallax="0"></div>
+            <div class="vcol" data-parallax="-0.04"></div>
+            <div class="vcol" data-parallax="0.02"></div>
+            <div class="vcol" data-parallax="-0.03"></div>
+          </div>
+
+          <p class="work-note hand rv">
+            spec &amp; mock reels clearly labelled — <a href="#contact">ask about a custom batch</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. LOW-KEY PROOF PILLS -->
+      <section class="proof-sec" data-theme-target="mist">
+        <div class="wrap">
+          <div class="rv">
+            <span class="eyebrow c-ink-soft">Background &amp; proof</span>
+            <p class="proof-hand hand">a few receipts from along the way ↓</p>
+          </div>
+          <div class="proof-pills" id="proof-pills"></div>
+        </div>
+      </section>
+
+      <!-- 5. PRICING -->
+      <section class="pricing-sec" id="pricing" data-theme-target="mist">
+        <div class="wrap">
+          <div class="rv">
+            <span class="eyebrow c-cobalt">Pricing</span>
+            <h2 class="sec-h2">Clear rates, <span class="serif c-coral crayon c-lime-bg">simple packages.</span></h2>
+          </div>
+          <div class="pricing-grid" id="pricing-grid"></div>
+        </div>
+      </section>
+
+      <!-- 6. CONTACT + GMAIL FORM -->
+      <section class="contact-sec" id="contact" data-theme-target="cobalt-end">
+        <div class="wrap">
+          <div class="contact-head rv">
+            <span class="eyebrow c-lime">Contact</span>
+            <h2 class="closing-h">
+              I help <span class="crayon-dark-cobalt">tech apps,</span>
+              <span class="crayon-dark-coral">health &amp; supplements</span> and everyday brands turn ideas into short videos
+              <span class="serif c-amber cray-ul u-lime">people want to watch.</span>
+            </h2>
+            <p class="closing-sub">Educational · sales · psychology · daily-use products — Instagram Reels &amp; YouTube Shorts.</p>
+          </div>
+
+          <div class="contact-layout">
+            <div class="contact-side rv d1">
+              <div class="contact-tiles" id="contact-tiles"></div>
+              <p class="hand form-hint">or send your brief straight to my Gmail →</p>
+            </div>
+
+            <div class="form-card rv d2" id="form-card">
+              <form id="brief-form" novalidate>
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
+                <input type="hidden" name="_subject" value="New UGC Brief — Ashutosh Kumar Portfolio" />
+                <input type="hidden" name="_template" value="table" />
+
+                <div class="row-2">
+                  <div class="field">
+                    <label for="f-first">First name <span>(required)</span></label>
+                    <input id="f-first" name="first_name" type="text" required autocomplete="given-name" />
+                  </div>
+                  <div class="field">
+                    <label for="f-last">Last name <span>(required)</span></label>
+                    <input id="f-last" name="last_name" type="text" required autocomplete="family-name" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="f-email">Work email <span>(required)</span></label>
+                  <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+                </div>
+
+                <div class="row-2">
+                  <div class="field">
+                    <label for="f-company">Brand / Product <span>(required)</span></label>
+                    <input id="f-company" name="brand" type="text" required placeholder="Name + link or IG" />
+                  </div>
+                  <div class="field">
+                    <label for="f-package">Package</label>
+                    <select id="f-package" name="package">
+                      <option value="Canvas UGC — $600 / 10 videos">Canvas UGC — $600 / 10 videos</option>
+                      <option value="Elite Ad — $500 / 1 video">Elite Ad — $500 / 1 video</option>
+                      <option value="Monthly Retainer">Monthly Retainer</option>
+                      <option value="Custom / Not sure yet">Custom / Not sure yet</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="f-msg">Project details <span>(required)</span></label>
+                  <textarea
+                    id="f-msg"
+                    name="message"
+                    required
+                    placeholder="What's the product, what goal are you chasing, and when do you need the videos?"
+                  ></textarea>
+                </div>
+
+                <button class="form-submit" id="form-submit" type="submit">
+                  <span>Send to Gmail</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <footer class="mini-foot">
+            <span id="foot-left"></span>
+            <span id="foot-right"></span>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- Instant Vertical 9:16 Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Video player">
+      <div class="lb-glow" id="lb-glow" aria-hidden="true"></div>
+      <div class="lb-top">
+        <div class="lb-meta">
+          <span class="lb-badge" id="lb-badge"></span>
+          <span class="lb-title" id="lb-title"></span>
+        </div>
+        <button class="lb-close" id="lb-close" type="button">CLOSE ✕</button>
+      </div>
+
+      <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Previous video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+
+      <div class="lb-frame" id="lb-frame">
+        <div class="lb-spinner" id="lb-spinner" aria-hidden="true"><i></i></div>
+      </div>
+
+      <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Next video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+
+      <div class="lb-cap" id="lb-cap"></div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="site-config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
