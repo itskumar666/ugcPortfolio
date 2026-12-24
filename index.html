@@ -19,11 +19,17 @@
 
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body data-theme="paper" class="js">
+  <body class="js">
+    <!-- Subtle old-paper grain texture across the whole page -->
+    <div class="paper-grain" aria-hidden="true"></div>
+
     <!-- Top rainbow scroll progress bar -->
     <div class="progress-rail" aria-hidden="true">
       <div class="progress-fill" id="progress-fill"></div>
     </div>
+
+    <!-- Custom cursor: mustard light-yellow circular "PLAY" button when hovering videos -->
+    <div class="cur" id="sh-cur" aria-hidden="true"><span>PLAY</span></div>
 
     <!-- Minimal floating navbar -->
     <header class="topbar" id="topbar">
@@ -47,44 +53,53 @@
     </header>
 
     <main id="top">
-      <!-- 1. HEADLINE + ARTFUL CRAYON BIO (zero phone mockups) -->
-      <section class="hero" data-theme-target="paper">
-        <div class="wrap">
-          <div class="kicker rv rv-pop in">
-            <span class="live" aria-hidden="true"></span>
-            <span>UGC Creator</span>
-            <i>/</i>
-            <span>Software Engineer</span>
-            <i>/</i>
-            <span>200+ Videos</span>
+      <!-- 1. HERO: 2-column desktop layout (copy left, 3 angled playing phones right) -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-left">
+            <div class="kicker rv rv-pop in">
+              <span class="live" aria-hidden="true"></span>
+              <span>UGC Creator</span>
+              <i>/</i>
+              <span>Software Engineer</span>
+              <i>/</i>
+              <span>200+ Videos</span>
+            </div>
+
+            <h1 class="headline rv-hero" id="hero-h">
+              <span class="ln"><span>I'm <span class="crayon-hero">Ashutosh,</span></span></span>
+              <span class="ln"><span>a UGC creator</span></span>
+              <span class="ln"><span><span class="serif c-coral cray-ul u-coral is-hero-ul">for apps &amp; more.</span></span></span>
+            </h1>
+
+            <p class="intro rv d1" id="intro"></p>
+            <p class="pitch rv d2" id="pitch"></p>
+
+            <div class="hero-actions rv d2">
+              <a class="btn btn-ink" href="#work">
+                <span id="hero-watch-label">Watch videos</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M6 13l6 6 6-6" />
+                </svg>
+              </a>
+              <a class="btn btn-cobalt" href="#contact">
+                <span>Send a brief</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+              <span class="hand hero-note">Reels &amp; Shorts ↗</span>
+            </div>
+
+            <ul class="expertise-row rv d3" id="expertise-row" aria-label="Expertise"></ul>
           </div>
 
-          <h1 class="headline rv-hero" id="hero-h">
-            <span class="ln"><span>I'm <span class="crayon-hero">Ashutosh,</span></span></span>
-            <span class="ln"><span>a UGC creator</span></span>
-            <span class="ln"><span><span class="serif c-coral cray-ul u-coral is-hero-ul">for apps &amp; more.</span></span></span>
-          </h1>
-
-          <p class="intro rv d1" id="intro"></p>
-          <p class="pitch rv d2" id="pitch"></p>
-
-          <div class="hero-actions rv d2">
-            <a class="btn btn-ink" href="#work">
-              <span id="hero-watch-label">Watch videos</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 5v14M6 13l6 6 6-6" />
-              </svg>
-            </a>
-            <a class="btn btn-cobalt" href="#contact">
-              <span>Send a brief</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
-            <span class="hand hero-note">Reels &amp; Shorts ↗</span>
+          <!-- Right side: 3 top videos playing inside randomly angled mobile frames -->
+          <div class="hero-stage" id="hero-stage" aria-label="Featured video previews">
+            <svg class="stage-blob blob-a" id="hero-blob-a" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <svg class="stage-blob blob-b" id="hero-blob-b" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <div class="hero-phones" id="hero-phones"></div>
           </div>
-
-          <ul class="expertise-row rv d3" id="expertise-row" aria-label="Expertise"></ul>
         </div>
       </section>
 
@@ -93,8 +108,8 @@
         <div class="ticker-track" id="ticker-track"></div>
       </div>
 
-      <!-- 2. BORDERED "FEATURED WORK" BRAND BOX (scroll-animated brand pills) -->
-      <section class="brands-sec" data-theme-target="paper">
+      <!-- 2. BORDERED "FEATURED WORK" BRAND BOX + REAL NUMBERS -->
+      <section class="brands-sec">
         <div class="wrap">
           <div class="brand-box rv rv-scale" id="brand-box">
             <div class="brand-box-head">
@@ -115,31 +130,28 @@
         </div>
       </section>
 
-      <!-- 3. 8 VIDEOS (4-col staggered masonry on desktop / ordered swipe carousel on mobile) -->
-      <section class="work-sec" id="work" data-theme-target="ink">
+      <!-- 3. VIDEOS (stays warm light beige old-paper — NO dark flash!) -->
+      <section class="work-sec" id="work">
         <div class="wrap">
           <div class="work-head">
             <div class="rv">
-              <span class="eyebrow c-lime">The work</span>
+              <span class="eyebrow c-coral">The work</span>
               <h2 class="sec-h2">
-                <span id="work-count-label">Top reels.</span> <span class="serif c-amber crayon-dark">Instant</span> play.
+                <span id="work-count-label">6 videos.</span> <span class="serif c-cobalt crayon c-mustard-bg">Instant</span> play.
               </h2>
               <p class="work-sub">Tap any video to watch it immediately with sound.</p>
             </div>
             <div class="filter-bar rv d1" id="filter-bar" role="toolbar" aria-label="Filter videos"></div>
           </div>
 
-          <div class="featured-videos" id="featured-videos" aria-label="Best featured videos"></div>
+          <div class="featured-videos" id="featured-videos" aria-label="Top videos"></div>
+
           <div class="more-videos-head" id="more-videos-head">
             <span class="more-label">More reels</span>
             <span class="more-line" aria-hidden="true"></span>
           </div>
-          <div class="video-grid" id="video-grid">
-            <div class="vcol" data-parallax="0"></div>
-            <div class="vcol" data-parallax="-0.04"></div>
-            <div class="vcol" data-parallax="0.02"></div>
-            <div class="vcol" data-parallax="-0.03"></div>
-          </div>
+
+          <div class="video-grid" id="video-grid"></div>
 
           <p class="work-note hand rv">
             spec &amp; mock reels clearly labelled — <a href="#contact">ask about a custom batch</a>
@@ -148,7 +160,7 @@
       </section>
 
       <!-- 4. LOW-KEY PROOF PILLS -->
-      <section class="proof-sec" data-theme-target="mist">
+      <section class="proof-sec">
         <div class="wrap">
           <div class="rv">
             <span class="eyebrow c-ink-soft">Background &amp; proof</span>
@@ -159,7 +171,7 @@
       </section>
 
       <!-- 5. PRICING -->
-      <section class="pricing-sec" id="pricing" data-theme-target="mist">
+      <section class="pricing-sec" id="pricing">
         <div class="wrap">
           <div class="rv">
             <span class="eyebrow c-cobalt">Pricing</span>
@@ -169,15 +181,16 @@
         </div>
       </section>
 
-      <!-- 6. CONTACT + GMAIL FORM -->
-      <section class="contact-sec" id="contact" data-theme-target="cobalt-end">
-        <div class="wrap">
+      <!-- 6. CONTACT + GMAIL FORM (exact vibrant pink #FF4F9E transition matching reference) -->
+      <section class="contact-sec" id="contact">
+        <svg class="talk-blob" id="talk-blob" viewBox="0 0 200 200" aria-hidden="true"></svg>
+        <div class="wrap contact-inner">
           <div class="contact-head rv">
-            <span class="eyebrow c-lime">Contact</span>
+            <span class="eyebrow c-ink">Contact</span>
             <h2 class="closing-h">
-              I help <span class="crayon-dark-cobalt">tech apps,</span>
-              <span class="crayon-dark-coral">health &amp; supplements</span> and everyday brands turn ideas into short videos
-              <span class="serif c-amber cray-ul u-lime">people want to watch.</span>
+              I help <span class="crayon-cream-ink">tech apps,</span>
+              <span class="crayon-butter-ink">health &amp; supplements</span> and everyday brands turn ideas into short videos
+              <span class="serif c-paper cray-ul u-butter">people want to watch.</span>
             </h2>
             <p class="closing-sub">Educational · sales · psychology · daily-use products — Instagram Reels &amp; YouTube Shorts.</p>
           </div>

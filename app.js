@@ -12,7 +12,7 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
 
-  // Optional video CDN preconnect for faster first byte
+  // Preconnect to Cloudflare R2 origin immediately
   if (cfg.videoCdnOrigin) {
     try {
       const pre = document.createElement("link");
@@ -23,19 +23,67 @@
     } catch (_) {}
   }
 
-  // Trigger hero headline & crayon sweeps immediately on load
-  requestAnimationFrame(() => {
-    $("#hero-h")?.classList.add("in");
-  });
+  // Smooth scalloped blob paths for Hero & Pink Contact section
+  function scallopedPath(lobes, outerR, innerR, cx = 100, cy = 100) {
+    const pts = [];
+    const steps = lobes * 12;
+    for (let i = 0; i < steps; i++) {
+      const a = (i / steps) * Math.PI * 2;
+      const r = innerR + (outerR - innerR) * (0.5 + 0.5 * Math.cos(lobes * a));
+      pts.push(`${i === 0 ? "M" : "L"}${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`);
+    }
+    return pts.join(" ") + " Z";
+  }
 
-  // ---------- 1. Hero Bio (with artful crayon highlights) ----------
+  $("#hero-blob-a").innerHTML = `<path fill="currentColor" d="${scallopedPath(12, 95, 78)}"/>`;
+  $("#hero-blob-b").innerHTML = `<path fill="currentColor" d="${scallopedPath(10, 94, 74)}"/>`;
+  $("#talk-blob").innerHTML = `<path fill="currentColor" d="${scallopedPath(12, 95, 78)}"/>`;
+
+  // Trigger hero headline & crayon sweeps immediately on load
+  requestAnimationFrame(() => $("#hero-h")?.classList.add("in"));
+
+  // ---------- 1. Hero Bio & Expertise ----------
   $("#intro").innerHTML = cfg.profile.introHtml;
   $("#pitch").innerHTML = cfg.profile.pitchHtml;
-  $("#expertise-row").innerHTML = cfg.profile.expertise
-    .map((item) => `<li>${esc(item)}</li>`)
-    .join("");
+  $("#expertise-row").innerHTML = cfg.profile.expertise.map((item) => `<li>${esc(item)}</li>`).join("");
 
-  // ---------- Scrolling Ticker ----------
+  // Hero Right Side: Top 3 videos playing inside casually angled phone frames
+  const topRowVideos = cfg.videos.filter((v) => v.topRow);
+  const moreVideos = cfg.videos.filter((v) => !v.topRow);
+  const heroPhonesWrap = $("#hero-phones");
+  const videosById = new Map(cfg.videos.map((v) => [v.id, v]));
+
+  topRowVideos.slice(0, 3).forEach((v, i) => {
+    const phone = document.createElement("div");
+    phone.className = `hphone hp${i + 1}`;
+    phone.setAttribute("role", "button");
+    phone.setAttribute("tabindex", "0");
+    phone.setAttribute("aria-label", `Play ${v.title}`);
+    phone.dataset.videoId = v.id;
+    phone.dataset.cursor = "play";
+    phone.style.setProperty("--hp-accent", v.shadow || v.accent || "#F2CF5E");
+    phone.innerHTML = `
+      <div class="hphone-scr">
+        <video
+          muted
+          loop
+          playsinline
+          autoplay
+          preload="metadata"
+          poster="${esc(v.coverUrl)}"
+          src="${esc(v.videoUrl)}"
+          data-hero-vid
+        ></video>
+        <div class="hphone-ui">
+          <small>${esc(v.badge)}</small>
+          <b>${esc(v.title)}</b>
+        </div>
+      </div>
+    `;
+    heroPhonesWrap.appendChild(phone);
+  });
+
+  // Gentle ticker ribbon
   const STAR8 =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l1.6 8.1L20.5 3.5l-4.6 6.9L24 12l-8.1 1.6 4.6 6.9-6.9-4.6L12 24l-1.6-8.1-6.9 4.6 4.6-6.9L0 12l8.1-1.6-4.6-6.9 6.9 4.6z"/></svg>';
   const tickerUnit = cfg.tickerItems
@@ -43,7 +91,7 @@
     .join("");
   $("#ticker-track").innerHTML = tickerUnit.repeat(4);
 
-  // ---------- 2. Bordered "Featured work" Brand Box (staggered pop-in on scroll) ----------
+  // ---------- 2. Bordered "Featured work" Brand Box ----------
   const brandBox = $("#brand-box");
   $("#brand-disclaimer").textContent = cfg.featuredDisclaimer;
 
@@ -59,7 +107,7 @@
   $("#brand-grid").innerHTML = cfg.featuredBrands
     .map((b, i) => {
       const cls = needsWhiteText(b.accent) ? "brand-pill dark-txt-off" : "brand-pill";
-      return `<span class="${cls}" style="--bc:${esc(b.accent)};--stagger:${i * 75}ms" data-accent="${esc(b.accent)}">${esc(b.name)}<small>${esc(b.tag)}</small></span>`;
+      return `<span class="${cls}" style="--bc:${esc(b.accent)};--stagger:${i * 70}ms" data-accent="${esc(b.accent)}">${esc(b.name)}<small>${esc(b.tag)}</small></span>`;
     })
     .join("");
 
@@ -68,11 +116,11 @@
     pill.addEventListener("pointerleave", () => brandBox.style.removeProperty("--box-shadow"));
   });
 
-  // ---------- Animated Real Numbers Strip (scroll count-up + crayon swoosh) ----------
+  // Animated real numbers strip
   $("#stats-strip").innerHTML = cfg.numbers
     .map(
       (n, i) => `
-      <div class="stat-card rv" style="--sc:${n.color};--sd:${i * 90}ms">
+      <div class="stat-card rv" style="--sc:${n.color};--sd:${i * 85}ms">
         <span class="stat-num" data-count="${n.value}" data-suffix="${esc(n.suffix)}">${n.value}${esc(n.suffix)}</span>
         <svg class="stat-swoosh" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true">
           <path d="M3,10 Q28,3 54,9 T97,6" fill="none" stroke="${n.stroke}" stroke-width="4.5" stroke-linecap="round"/>
@@ -86,34 +134,27 @@
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const target = parseInt(el.dataset.count, 10);
     const suffix = el.dataset.suffix || "";
-    const dur = 1050;
+    const dur = 1000;
     const start = performance.now();
     const tick = (now) => {
       const t = Math.min(1, (now - start) / dur);
-      const eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      el.textContent = `${Math.round(target * (1 - Math.pow(1 - t, 3)))}${suffix}`;
       if (t < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }
 
-  // ---------- 3. Videos: Top 3 Row (Bluehost, AppBlock, Perplexity) + More Reels (Intro, Cluely, future uploads) ----------
+  // ---------- 3. Full-width Video Grids (warm beige paper, NO dark flash) ----------
   const featuredWrap = $("#featured-videos");
   const moreHead = $("#more-videos-head");
   const videoGrid = $("#video-grid");
-  const cols = $$("#video-grid .vcol");
   const filterBar = $("#filter-bar");
   const preloadCount = cfg.preloadCount ?? 3;
-  const videosById = new Map(cfg.videos.map((v) => [v.id, v]));
   const cardEls = [];
 
-  const watchLabel = $("#hero-watch-label");
-  if (watchLabel) watchLabel.textContent = `Watch ${cfg.videos.length} videos`;
-  const countLabel = $("#work-count-label");
-  if (countLabel) countLabel.textContent = `${cfg.videos.length} videos.`;
-
-  const topRowVideos = cfg.videos.filter((v) => v.topRow);
-  const moreVideos = cfg.videos.filter((v) => !v.topRow);
+  if ($("#hero-watch-label")) $("#hero-watch-label").textContent = `Watch ${cfg.videos.length} videos`;
+  if ($("#work-count-label")) $("#work-count-label").textContent = `${cfg.videos.length} videos.`;
+  if (moreVideos.length >= 4) videoGrid.classList.add("cols-4");
 
   const filters = [
     { id: "all", label: `All (${cfg.videos.length})` },
@@ -134,10 +175,10 @@
     btn.className = "vcard rv rv-card";
     btn.dataset.videoId = v.id;
     btn.dataset.filter = v.filter;
-    btn.style.order = String(idx);
-    btn.style.transitionDelay = `${(idx % 4) * 70}ms`;
-    btn.style.setProperty("--va", v.accent || "#C7F938");
-    btn.style.setProperty("--vs", v.shadow || v.accent || "#C7F938");
+    btn.dataset.cursor = "play";
+    btn.style.transitionDelay = `${(idx % 3) * 70}ms`;
+    btn.style.setProperty("--va", v.accent || "#F2CF5E");
+    btn.style.setProperty("--vs", v.shadow || v.accent || "#F2CF5E");
     btn.setAttribute("aria-label", `Play ${v.title}${v.isSpec ? " (spec concept)" : ""}`);
 
     btn.innerHTML = `
@@ -177,7 +218,7 @@
 
   moreVideos.forEach((v, idx) => {
     const card = makeCard(v, topRowVideos.length + idx);
-    cols[idx % cols.length].appendChild(card);
+    videoGrid.appendChild(card);
     cardEls.push(card);
   });
 
@@ -186,12 +227,9 @@
     videoGrid.style.display = "none";
   }
 
-  // Clear entrance delay once revealed so hover snaps instantaneously
   cardEls.forEach((card) => {
     card.addEventListener("transitionend", (e) => {
-      if (e.propertyName === "opacity" && card.classList.contains("in")) {
-        card.style.transitionDelay = "0ms";
-      }
+      if (e.propertyName === "opacity" && card.classList.contains("in")) card.style.transitionDelay = "0ms";
     });
   });
 
@@ -213,7 +251,7 @@
     videoGrid.style.display = showMore ? "" : "none";
   });
 
-  // ---------- Instant Video Engine (Direct MP4 + HLS `.m3u8` + Pre-warm) ----------
+  // ---------- Instant Video Engine (Direct MP4 + HLS + Hover Pre-warm) ----------
   const isHls = (url) => /\.m3u8(\?|$)/i.test(url || "");
   let hlsPromise = null;
 
@@ -267,9 +305,7 @@
     vid.loop = true;
     if (v.coverUrl) vid.poster = v.coverUrl;
     attachSrc(vid, v.videoUrl);
-    try {
-      vid.load();
-    } catch (_) {}
+    try { vid.load(); } catch (_) {}
 
     const entry = { vid, v };
     warmPool.set(v.videoUrl, entry);
@@ -279,52 +315,47 @@
       if (oldest && !oldest.vid.parentNode) {
         if (oldest.vid._hls) oldest.vid._hls.destroy();
         oldest.vid.removeAttribute("src");
-        try {
-          oldest.vid.load();
-        } catch (_) {}
+        try { oldest.vid.load(); } catch (_) {}
       }
       warmPool.delete(oldestKey);
     }
     return entry;
   }
 
-  const warmFirst = () => cfg.videos.slice(0, preloadCount).forEach(prewarmVideo);
-  if ("requestIdleCallback" in window) {
-    requestIdleCallback(warmFirst, { timeout: 1500 });
-  } else {
-    setTimeout(warmFirst, 400);
+  // Bind click / hover preview on both Hero phones AND Work cards
+  function setHeroPaused(paused) {
+    $$("video[data-hero-vid]").forEach((v) => {
+      if (paused) v.pause();
+      else v.play().catch(() => {});
+    });
   }
 
-  cardEls.forEach((card) => {
-    const id = card.dataset.videoId;
+  $$("[data-video-id]").forEach((el) => {
+    const id = el.dataset.videoId;
     const v = videosById.get(id);
-    const preview = card.querySelector(".vcard-preview");
+    const preview = el.querySelector(".vcard-preview");
 
     const enter = () => {
       prewarmVideo(v);
       if (window.matchMedia("(hover: hover)").matches && preview && !isHls(v.videoUrl)) {
         if (!preview.getAttribute("src") && preview.dataset.src) preview.src = preview.dataset.src;
-        preview
-          .play()
-          .then(() => card.classList.add("is-previewing"))
-          .catch(() => {});
+        preview.play().then(() => el.classList.add("is-previewing")).catch(() => {});
       }
     };
     const leave = () => {
-      if (preview) {
-        preview.pause();
-        card.classList.remove("is-previewing");
-      }
+      if (preview) { preview.pause(); el.classList.remove("is-previewing"); }
     };
 
-    card.addEventListener("pointerenter", enter, { passive: true });
-    card.addEventListener("pointerleave", leave, { passive: true });
-    card.addEventListener("touchstart", () => prewarmVideo(v), { passive: true });
-    card.addEventListener("focus", () => prewarmVideo(v), { passive: true });
-    card.addEventListener("click", () => {
-      leave();
-      openLightbox(id, card);
-    });
+    el.addEventListener("pointerenter", enter, { passive: true });
+    el.addEventListener("pointerleave", leave, { passive: true });
+    el.addEventListener("touchstart", () => prewarmVideo(v), { passive: true });
+    el.addEventListener("focus", () => prewarmVideo(v), { passive: true });
+    el.addEventListener("click", () => { leave(); openLightbox(id, el); });
+    if (el.getAttribute("role") === "button") {
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(id, el); }
+      });
+    }
   });
 
   // ---------- Lightbox ----------
@@ -348,17 +379,12 @@
   function showVideo(v) {
     clearTimeout(spinTimer);
     lbSpinner.classList.remove("show");
-    if (activeVid) {
-      activeVid.pause();
-      activeVid.remove();
-      activeVid = null;
-    }
+    if (activeVid) { activeVid.pause(); activeVid.remove(); activeVid = null; }
 
     lbBadge.textContent = v.badge;
     lbTitle.textContent = v.isSpec ? `${v.title} — ${v.subtitle}` : v.title;
     lbCap.textContent = `${String(activeIdx + 1).padStart(2, "0")} / ${String(playlist.length).padStart(2, "0")}`;
-    lbGlow.style.setProperty("--lb-color", v.accent || "#2B5CFF");
-    lbFrame.style.setProperty("--lb-color", v.shadow || v.accent || "#C7F938");
+    lbGlow.style.setProperty("--lb-color", v.accent || "#FF4F9E");
 
     const entry = prewarmVideo(v);
     if (!entry) return;
@@ -367,25 +393,17 @@
     vid.controls = true;
     vid.loop = true;
     vid.playsInline = true;
-    try {
-      vid.currentTime = 0;
-    } catch (_) {}
+    try { vid.currentTime = 0; } catch (_) {}
 
     if (vid.readyState < 2) spinTimer = setTimeout(() => lbSpinner.classList.add("show"), 180);
-    const done = () => {
-      clearTimeout(spinTimer);
-      lbSpinner.classList.remove("show");
-    };
+    const done = () => { clearTimeout(spinTimer); lbSpinner.classList.remove("show"); };
     vid.oncanplay = done;
     vid.onplaying = done;
     vid.onerror = done;
 
     lbFrame.insertBefore(vid, lbSpinner);
     activeVid = vid;
-    vid.play().catch(() => {
-      vid.muted = true;
-      vid.play().catch(() => {});
-    });
+    vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
 
     if (playlist.length > 1) {
       prewarmVideo(playlist[(activeIdx + 1) % playlist.length]);
@@ -397,7 +415,13 @@
     returnFocus = trigger || document.activeElement;
     playlist = visibleCards().map((c) => videosById.get(c.dataset.videoId)).filter(Boolean);
     activeIdx = playlist.findIndex((v) => v.id === videoId);
-    if (activeIdx < 0) return;
+    if (activeIdx < 0) {
+      const fb = videosById.get(videoId);
+      if (!fb) return;
+      playlist = [fb, ...playlist];
+      activeIdx = 0;
+    }
+    setHeroPaused(true);
     lb.classList.add("open");
     document.body.classList.add("lb-open");
     showVideo(playlist[activeIdx]);
@@ -409,11 +433,8 @@
     lbSpinner.classList.remove("show");
     lb.classList.remove("open");
     document.body.classList.remove("lb-open");
-    if (activeVid) {
-      activeVid.pause();
-      activeVid.remove();
-      activeVid = null;
-    }
+    if (activeVid) { activeVid.pause(); activeVid.remove(); activeVid = null; }
+    setHeroPaused(false);
     if (returnFocus && typeof returnFocus.focus === "function") returnFocus.focus({ preventScroll: true });
   }
 
@@ -426,9 +447,7 @@
   lbClose.addEventListener("click", closeLightbox);
   lbPrev.addEventListener("click", () => step(-1));
   lbNext.addEventListener("click", () => step(1));
-  lb.addEventListener("click", (e) => {
-    if (e.target === lb) closeLightbox();
-  });
+  lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
   window.addEventListener("keydown", (e) => {
     if (!lb.classList.contains("open")) return;
     if (e.key === "Escape") closeLightbox();
@@ -481,7 +500,7 @@
     });
   });
 
-  // ---------- 6. Contact Tiles + Form -> Gmail ----------
+  // ---------- 6. Contact Tiles + Gmail Form ----------
   $("#contact-tiles").innerHTML = `
     <a class="ctile" href="${esc(cfg.contact.instagramUrl)}" target="_blank" rel="noopener noreferrer">
       <small>Instagram</small>
@@ -496,7 +515,6 @@
     </div>
   `;
 
-  // Zero location mention in footer
   $("#foot-left").textContent = `${cfg.profile.name} · Apps, Education, Health & Everyday UGC`;
   $("#foot-right").textContent = `${cfg.profile.degree} · ${cfg.profile.company}`;
 
@@ -510,8 +528,7 @@
   }
 
   $("#copy-email").addEventListener("click", () => {
-    navigator.clipboard
-      ?.writeText(cfg.contact.email)
+    navigator.clipboard?.writeText(cfg.contact.email)
       .then(() => showToast("Email copied"))
       .catch(() => showToast(cfg.contact.email));
   });
@@ -521,10 +538,7 @@
   if (form) {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
+      if (!form.checkValidity()) { form.reportValidity(); return; }
       const data = Object.fromEntries(new FormData(form).entries());
       if (data._honey) return;
 
@@ -555,14 +569,57 @@
         formCard.innerHTML = `
           <div class="form-done">
             <h3>Almost sent</h3>
-            <p>Direct send couldn't reach the relay right now (common on local preview before confirmation). Click below to send this exact brief straight from your email app.</p>
+            <p>Direct send couldn't reach the relay right now. Click below to send this exact brief straight from your email app.</p>
             <a class="btn btn-cobalt" href="${mailtoHref}">Open Gmail / Email Draft →</a>
           </div>`;
       }
     });
   }
 
-  // ---------- Scroll Reveals + Number Count-Up ----------
+  // ---------- Mustard Light-Yellow Circular PLAY Cursor ----------
+  let refreshCursor = () => {};
+  if (window.matchMedia("(pointer: fine)").matches) {
+    const cur = $("#sh-cur");
+    let cx = -100, cy = -100, tx = -100, ty = -100;
+
+    const updateCurState = (target) => {
+      if (!target || typeof target.closest !== "function") {
+        cur.classList.remove("big", "link");
+        return;
+      }
+      const onPlay = !!target.closest('[data-cursor="play"]') && !lb.classList.contains("open");
+      const onLink = !onPlay && !!target.closest("a, button, .filter-chip, input, select, textarea");
+      cur.classList.toggle("big", onPlay);
+      cur.classList.toggle("link", onLink);
+    };
+
+    refreshCursor = () => {
+      if (tx < 0 || ty < 0) return;
+      updateCurState(document.elementFromPoint(tx, ty));
+    };
+
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        cur.classList.add("on");
+        updateCurState(e.target);
+      },
+      { passive: true }
+    );
+    document.addEventListener("pointerleave", () => cur.classList.remove("on", "big", "link"));
+
+    const moveCur = () => {
+      cx += (tx - cx) * 0.25;
+      cy += (ty - cy) * 0.25;
+      cur.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+      requestAnimationFrame(moveCur);
+    };
+    moveCur();
+  }
+
+  // ---------- Scroll Reveals + Number Count-Up + Progress ----------
   const rvObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((en) => {
@@ -577,19 +634,6 @@
   );
   $$(".rv").forEach((el) => rvObserver.observe(el));
 
-  // ---------- Smooth Scroll Colour Transitions + Progress + Masonry Parallax ----------
-  const sections = $$("[data-theme-target]");
-  const themeObserver = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((en) => en.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-      if (visible[0]) document.body.dataset.theme = visible[0].target.dataset.themeTarget;
-    },
-    { rootMargin: "-32% 0px -38% 0px", threshold: [0, 0.2, 0.5, 0.8] }
-  );
-  sections.forEach((s) => themeObserver.observe(s));
-
   const progressFill = $("#progress-fill");
   const topbar = $("#topbar");
   let lastY = window.scrollY;
@@ -603,26 +647,10 @@
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       progressFill.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
 
-      if (y > 160 && y > lastY + 5 && !lb.classList.contains("open")) {
-        topbar.classList.add("up");
-      } else if (y < lastY - 5 || y <= 80) {
-        topbar.classList.remove("up");
-      }
+      if (y > 160 && y > lastY + 5 && !lb.classList.contains("open")) topbar.classList.add("up");
+      else if (y < lastY - 5 || y <= 80) topbar.classList.remove("up");
+      refreshCursor();
       lastY = y;
-
-      if (window.innerWidth > 760) {
-        const rect = $("#work").getBoundingClientRect();
-        if (rect.bottom > 0 && rect.top < window.innerHeight) {
-          const offset = (window.innerHeight * 0.5 - rect.top) * 0.14;
-          cols.forEach((col) => {
-            const f = parseFloat(col.dataset.parallax || "0");
-            col.style.transform = `translate3d(0, ${(offset * f * 10).toFixed(1)}px, 0)`;
-          });
-        }
-      } else {
-        cols.forEach((col) => (col.style.transform = ""));
-      }
-
       tick = false;
     });
   };
