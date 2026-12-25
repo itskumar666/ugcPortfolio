@@ -42,7 +42,9 @@
   // Trigger hero headline & crayon sweeps immediately on load
   requestAnimationFrame(() => $("#hero-h")?.classList.add("in"));
 
-  // ---------- 1. Hero Bio & Expertise ----------
+  // ---------- 1. Punchy Hero Tagline + Bio (moved down to About section) ----------
+  const heroShort = $("#hero-short");
+  if (heroShort) heroShort.innerHTML = cfg.profile.heroShortHtml;
   $("#intro").innerHTML = cfg.profile.introHtml;
   $("#pitch").innerHTML = cfg.profile.pitchHtml;
   $("#expertise-row").innerHTML = cfg.profile.expertise.map((item) => `<li>${esc(item)}</li>`).join("");

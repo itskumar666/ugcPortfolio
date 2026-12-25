@@ -14,8 +14,10 @@ window.PORTFOLIO_CONFIG = {
     name: "Ashutosh Kumar",
     degree: "B.Tech, Lovely Professional University, 2024",
     company: "Hedron.nyc",
+    heroShortHtml:
+      'Sharp face-cam UGC &amp; demos for <span class="crayon c-lilac-bg">apps, education, sales, psychology</span> &amp; <span class="cray-ul u-coral">daily-use brands.</span>',
     introHtml:
-      'I\'m a <span class="crayon c-amber-bg">former software engineer</span> who built <span class="cray-ul u-mint">financial systems &amp; DeFi</span>, with 200+ short-form videos made. I create face-cam + screen-record UGC for <span class="crayon c-lilac-bg">tech apps, educational, sales &amp; psychology</span> videos — plus <span class="cray-ul u-coral">supplements, health &amp; daily-use products.</span>',
+      'I\'m Ashutosh — a <span class="crayon c-amber-bg">former software engineer</span> who built <span class="cray-ul u-mint">financial systems &amp; DeFi</span>, with 200+ short-form videos made. I create face-cam + screen-record UGC for <span class="crayon c-lilac-bg">tech apps, educational, sales &amp; psychology</span> videos — plus <span class="cray-ul u-coral">supplements, health &amp; daily-use products.</span>',
     pitchHtml:
       '<span class="crayon c-lime-bg">100+ viral formats</span> for UGC and marketing to help global brands turn viewers into customers — built for <span class="cray-ul u-coral">Instagram Reels and YouTube Shorts</span>.',
     expertise: [
