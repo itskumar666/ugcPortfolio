@@ -42,12 +42,32 @@
   // Trigger hero headline & crayon sweeps immediately on load
   requestAnimationFrame(() => $("#hero-h")?.classList.add("in"));
 
-  // ---------- 1. Punchy Hero Tagline + Bio (moved down to About section) ----------
+  // ---------- 1. Punchy Hero Tagline + Bio (safe guards prevent "undefined" if config is stale) ----------
   const heroShort = $("#hero-short");
-  if (heroShort) heroShort.innerHTML = cfg.profile.heroShortHtml;
-  $("#intro").innerHTML = cfg.profile.introHtml;
-  $("#pitch").innerHTML = cfg.profile.pitchHtml;
-  $("#expertise-row").innerHTML = cfg.profile.expertise.map((item) => `<li>${esc(item)}</li>`).join("");
+  if (heroShort && cfg.profile.heroShortHtml) heroShort.innerHTML = cfg.profile.heroShortHtml;
+  const introEl = $("#intro");
+  if (introEl && cfg.profile.introHtml) introEl.innerHTML = cfg.profile.introHtml;
+  const pitchEl = $("#pitch");
+  if (pitchEl && cfg.profile.pitchHtml) pitchEl.innerHTML = cfg.profile.pitchHtml;
+  const expEl = $("#expertise-row");
+  if (expEl && Array.isArray(cfg.profile.expertise)) {
+    expEl.innerHTML = cfg.profile.expertise.map((item) => `<li>${esc(item)}</li>`).join("");
+  }
+
+  // Reliable smooth anchor scroll for iOS Safari & iOS Chrome (both WebKit)
+  $$('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const hash = link.getAttribute("href");
+      if (!hash || hash === "#") return;
+      const target = document.querySelector(hash);
+      if (!target) return;
+      e.preventDefault();
+      const offset = 78;
+      const top = hash === "#top" ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
+      window.scrollTo({ top, behavior: "smooth" });
+      if (history.replaceState) history.replaceState(null, "", hash);
+    });
+  });
 
   // Hero Right Side: Top 3 videos playing inside casually angled phone frames
   const topRowVideos = cfg.videos.filter((v) => v.topRow);
