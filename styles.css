@@ -850,6 +850,8 @@ body.js .brand-box.in .brand-pill:hover {
   margin-top: 28px;
 }
 
+.featured-videos.cols-4 { grid-template-columns: repeat(4, 1fr); gap: 22px; }
+
 .more-videos-head {
   display: flex;
   align-items: center;
@@ -1410,7 +1412,7 @@ body.js .rv.rv-scale:not(.in) { opacity: 0; transform: translateY(24px) scale(0.
   .hphone-ui { padding: 26px 9px 10px; }
   .hphone-ui b { font-size: 11px; }
 
-  .featured-videos, .video-grid, .video-grid.cols-4 {
+  .featured-videos, .featured-videos.cols-4, .video-grid, .video-grid.cols-4 {
     display: flex;
     gap: 16px;
     overflow-x: auto;

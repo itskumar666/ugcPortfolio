@@ -36,7 +36,7 @@ window.PORTFOLIO_CONFIG = {
     { value: 200, suffix: "+", label: "short-form videos made", color: "var(--cobalt)", stroke: "#2B5CFF" },
     { value: 100, suffix: "+", label: "viral UGC & marketing formats", color: "var(--coral)", stroke: "#FF5A4E" },
     { value: 70, suffix: "+", label: "hours coding & live-streaming", color: "var(--mint)", stroke: "#1BC47D" },
-    { value: 6, suffix: "", label: "live reels ready to play", color: "var(--violet)", stroke: "#7C5CFF" },
+    { value: 7, suffix: "", label: "live reels ready to play", color: "var(--violet)", stroke: "#7C5CFF" },
   ],
 
   tickerItems: [
@@ -64,8 +64,8 @@ window.PORTFOLIO_CONFIG = {
     "Includes spec and mock concepts created independently to demonstrate format and storytelling — not official paid partnerships.",
 
   // Live Cloudflare R2 videos.
-  // Top 3 row: Bluehost, AppBlock, Perplexity (no "BEST" tags).
-  // Additional videos (including Intro + more uploads) sit below in "More reels".
+  // Top row: Bluehost, Bluehost — Cut 2, AppBlock, Perplexity (no "BEST" tags).
+  // Additional videos (Intro + Cluely + more uploads) sit below in "More reels".
   videos: [
     {
       id: "v-bluehost",
@@ -78,6 +78,19 @@ window.PORTFOLIO_CONFIG = {
       shadow: "#C7F938",
       coverUrl: "assets/videos/cover-bluehost.jpg",
       videoUrl: "https://pub-82968ea477c447fa825b8e319e38b7f2.r2.dev/Bluehost.MP4",
+      isSpec: true,
+    },
+    {
+      id: "v-bluehost-mock2",
+      title: "Bluehost — Cut 2",
+      subtitle: "AI echo-trap breakdown",
+      badge: "MOCK",
+      filter: "spec",
+      topRow: true,
+      accent: "#FF5A4E",
+      shadow: "#FFD23F",
+      coverUrl: "assets/videos/cover-bluehostmock2.jpg",
+      videoUrl: "https://pub-82968ea477c447fa825b8e319e38b7f2.r2.dev/BluehostMock2.MP4",
       isSpec: true,
     },
     {

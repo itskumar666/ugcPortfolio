@@ -176,6 +176,7 @@
 
   if ($("#hero-watch-label")) $("#hero-watch-label").textContent = `Watch ${cfg.videos.length} videos`;
   if ($("#work-count-label")) $("#work-count-label").textContent = `${cfg.videos.length} videos.`;
+  if (topRowVideos.length >= 4) featuredWrap.classList.add("cols-4");
   if (moreVideos.length >= 4) videoGrid.classList.add("cols-4");
 
   const filters = [
