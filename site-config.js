@@ -36,7 +36,7 @@ window.PORTFOLIO_CONFIG = {
     { value: 200, suffix: "+", label: "short-form videos made", color: "var(--cobalt)", stroke: "#2B5CFF" },
     { value: 100, suffix: "+", label: "viral UGC & marketing formats", color: "var(--coral)", stroke: "#FF5A4E" },
     { value: 70, suffix: "+", label: "hours coding & live-streaming", color: "var(--mint)", stroke: "#1BC47D" },
-    { value: 7, suffix: "", label: "live reels ready to play", color: "var(--violet)", stroke: "#7C5CFF" },
+    { value: 8, suffix: "", label: "live reels ready to play", color: "var(--violet)", stroke: "#7C5CFF" },
   ],
 
   tickerItems: [
@@ -53,7 +53,8 @@ window.PORTFOLIO_CONFIG = {
     { name: "Bluehost", accent: "#2B5CFF", tag: "SPEC" },
     { name: "AppBlock", accent: "#7C5CFF", tag: "MOCK" },
     { name: "Perplexity", accent: "#1BC47D", tag: "SPEC" },
-    { name: "Cluely", accent: "#FF5A4E", tag: "SPEC" },
+    { name: "ElevenLabs", accent: "#FF5A4E", tag: "SPEC" },
+    { name: "Cluely", accent: "#00B8D9", tag: "SPEC" },
     { name: "Postcard", accent: "#FF7A2F", tag: "SPEC" },
     { name: "Parakeet.ai", accent: "#00B8D9", tag: "SPEC" },
     { name: "BrightStash", accent: "#FFD23F", tag: "SPEC" },
@@ -131,6 +132,19 @@ window.PORTFOLIO_CONFIG = {
       coverUrl: "assets/videos/cover-intro.jpg",
       videoUrl: "https://pub-82968ea477c447fa825b8e319e38b7f2.r2.dev/B23D9A2C-C4F1-4FFB-8451-88E157356FF1.mp4",
       isSpec: false,
+    },
+    {
+      id: "v-elevenlabs",
+      title: "ElevenLabs",
+      subtitle: "AI voice ad concept",
+      badge: "SPEC",
+      filter: "spec",
+      topRow: false,
+      accent: "#FF5A4E",
+      shadow: "#C7F938",
+      coverUrl: "assets/videos/cover-elevenlabs.jpg",
+      videoUrl: "https://pub-82968ea477c447fa825b8e319e38b7f2.r2.dev/ElevanLabsAdUGC.mov",
+      isSpec: true,
     },
     {
       id: "v-cluely-sales",
